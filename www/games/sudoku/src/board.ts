@@ -22,7 +22,11 @@ export class Board {
     /**
      * Create a new sudoku board, optionally passing in initialization data.
      */
-    constructor(private readonly data: number[][] = Board.seed) { }
+    constructor(private readonly data: number[][] = Board.seed) {
+        if (data.length !== 9 || data[0].length !== 9) {
+            throw new Error('Incorrect size for input. Must be a 9x9 grid.');
+        }
+    }
 
     /**
      * Get a single 3x3 box on this board.
@@ -93,5 +97,18 @@ export class Board {
             }
         }
         return true;
+    }
+
+    /**
+     * Swap two values on the board.
+     */
+    private swap(r1: number, c1: number, r2: number, c2: number): void {
+        r1 = SMath.clamp(r1, 1, 9) - 1;
+        c1 = SMath.clamp(c1, 1, 9) - 1;
+        r2 = SMath.clamp(r2, 1, 9) - 1;
+        c2 = SMath.clamp(c2, 1, 9) - 1;
+        const temp: number = this.data[r1][c1];
+        this.data[r1][c1] = this.data[r2][c2];
+        this.data[r2][c2] = temp;
     }
 }
