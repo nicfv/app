@@ -142,6 +142,35 @@ export class Board {
     }
 
     /**
+     * Swap two columns within a box.
+     */
+    public swapCol(boxCol: number, colA: number, colB: number): void {
+        boxCol = (SMath.clamp(boxCol, 1, 3) - 1) * 3;
+        colA = SMath.clamp(colA, 1, 3);
+        colB = SMath.clamp(colB, 1, 3);
+        if (colA === colB) { return; }
+        const colA_act: number = boxCol + colA;
+        const colB_act: number = boxCol + colB;
+        for (let row = 1; row <= 9; row++) {
+            this.swap(row, colA_act, row, colB_act);
+        }
+    }
+
+    /**
+     * Swap two columns of boxes.
+     */
+    public swapBoxCol(boxColA: number, boxColB: number): void {
+        boxColA = SMath.clamp(boxColA, 1, 3) * 3;
+        boxColB = SMath.clamp(boxColB, 1, 3) * 3;
+        if (boxColA === boxColB) { return; }
+        for (let row = 1; row <= 9; row++) {
+            this.swap(row, boxColA, row, boxColB);
+            this.swap(row, boxColA - 1, row, boxColB - 1);
+            this.swap(row, boxColA - 2, row, boxColB - 2);
+        }
+    }
+
+    /**
      * Convert this board to a string representation.
      */
     public toString(): string {
