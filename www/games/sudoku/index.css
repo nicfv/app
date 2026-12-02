@@ -4,5 +4,27 @@
 }
 
 body {
+    margin: 0;
+    padding: 0;
     background: wheat;
+}
+
+div {
+    display: flex;
+    min-width: 100px;
+    height: 100px;
+    background: rebeccapurple;
+    padding: 1rem;
+}
+
+div>div {
+    background: blue;
+}
+
+div>div>div {
+    background: green;
+}
+
+div>div>div>div {
+    background: yellow;
 }
