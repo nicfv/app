@@ -12,19 +12,23 @@
 
 <body>
     <h1>Sudoku Builder</h1>
-    <div id="content">
-        <div id="controls1">
-            <div id="rows"></div>
-            <div id="cols"></div>
-            <div id="boxr"></div>
-            <div id="boxc"></div>
+    <div id="row">
+        <div>
+            <h2>Functions</h2>
+            <ul>
+                <li><code>board.swapRow(boxRow, rowA, rowB)</code> - Swap two rows within a box.</li>
+                <li><code>board.swapBoxRow(boxRowA, boxRowB)</code> - Swap two rows of boxes.</li>
+                <li><code>board.swapCol(boxCol, colA, colB)</code> - Swap two columns within a box.</li>
+                <li><code>board.swapBoxCol(boxColA, boxColB)</code> - Swap two columns of boxes.</li>
+            </ul>
         </div>
-        <div id="main">
-            <table></table>
+        <div>
+            <h2>Code</h2>
+            <textarea id="code"></textarea>
         </div>
-        <div id="controls2">
-            <div id="hist"></div>
-            <div id="btns"></div>
+        <div>
+            <h2>Output</h2>
+            <pre id="output"></pre>
         </div>
     </div>
 </body>

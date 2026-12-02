@@ -1,16 +1,13 @@
 import { Board } from './board';
 
+const code: HTMLTextAreaElement = document.getElementById('code') as HTMLTextAreaElement;
+const out: HTMLPreElement = document.getElementById('output') as HTMLPreElement;
 const board: Board = new Board();
-console.log(board.toString(), board.validate());
 
-board.swapRow(1, 1, 2);
-console.log(board.toString(), board.validate());
+function refresh(): void {
+    Function('board', code.value)(board);
+    out.textContent = board.toString();
+}
 
-board.swapBoxRow(1, 2);
-console.log(board.toString(), board.validate());
-
-board.swapCol(2, 1, 2);
-console.log(board.toString(), board.validate());
-
-board.swapBoxCol(2, 3);
-console.log(board.toString(), board.validate());
+code.addEventListener('blur', refresh);
+refresh();

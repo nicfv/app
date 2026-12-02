@@ -7,17 +7,25 @@ body {
     margin: 0;
     padding: 0;
     background: wheat;
+    font-family: sans-serif;
 }
 
-div {
+div#row {
     display: flex;
-}
-
-div#content {
-    flex-direction: column;
-}
-
-div#controls1,
-div#controls2 {
     justify-content: space-evenly;
+    align-items: stretch;
+}
+
+div#row>div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+textarea {
+    min-width: 100%;
+    max-width: 100%;
+    flex: 1;
+    resize: none;
 }
