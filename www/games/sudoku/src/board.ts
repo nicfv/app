@@ -35,4 +35,16 @@ export class Board {
         col = SMath.clamp(col, 1, 9) - 1;
         return this.data.map(row => row[col]);
     }
+
+    public validatePart(part: number[]): boolean {
+        if (part.length !== 9) {
+            return false;
+        }
+        for (let required = 1; required <= 9; required++) {
+            if (!part.includes(required)) {
+                return false;
+            }
+        }
+        return true;
+    }
 }
