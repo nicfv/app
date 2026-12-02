@@ -11,18 +11,6 @@ body {
 
 div {
     display: flex;
-    min-width: 100px;
-    min-height: 100px;
-    background: rebeccapurple;
-    padding: 1rem;
-}
-
-div>div {
-    background: blue;
-}
-
-div>div>div {
-    background: lime;
 }
 
 div#content {
@@ -31,5 +19,5 @@ div#content {
 
 div#controls1,
 div#controls2 {
-    justify-content: space-between;
+    justify-content: space-evenly;
 }
