@@ -116,12 +116,12 @@ export class Board {
      * Swap two rows within a box.
      */
     public swapRow(boxRow: number, rowA: number, rowB: number): void {
-        boxRow = SMath.clamp(boxRow, 1, 3) - 1;
-        rowA = SMath.clamp(rowA, 1, 3) - 1;
-        rowB = SMath.clamp(rowB, 1, 3) - 1;
+        boxRow = (SMath.clamp(boxRow, 1, 3) - 1) * 3;
+        rowA = SMath.clamp(rowA, 1, 3);
+        rowB = SMath.clamp(rowB, 1, 3);
         if (rowA === rowB) { return; }
-        const rowA_act: number = boxRow * 3 + rowA;
-        const rowB_act: number = boxRow * 3 + rowB;
+        const rowA_act: number = boxRow + rowA;
+        const rowB_act: number = boxRow + rowB;
         for (let col = 1; col <= 9; col++) {
             this.swap(rowA_act, col, rowB_act, col);
         }
@@ -131,13 +131,13 @@ export class Board {
      * Swap two rows of boxes.
      */
     public swapBoxRow(boxRowA: number, boxRowB: number): void {
-        boxRowA = (SMath.clamp(boxRowA, 1, 3) - 1) * 3;
-        boxRowB = (SMath.clamp(boxRowB, 1, 3) - 1) * 3;
+        boxRowA = SMath.clamp(boxRowA, 1, 3) * 3;
+        boxRowB = SMath.clamp(boxRowB, 1, 3) * 3;
         if (boxRowA === boxRowB) { return; }
         for (let col = 1; col <= 9; col++) {
             this.swap(boxRowA, col, boxRowB, col);
-            this.swap(boxRowA + 1, col, boxRowB + 1, col);
-            this.swap(boxRowA + 2, col, boxRowB + 2, col);
+            this.swap(boxRowA - 1, col, boxRowB - 1, col);
+            this.swap(boxRowA - 2, col, boxRowB - 2, col);
         }
     }
 
@@ -145,7 +145,7 @@ export class Board {
      * Convert this board to a string representation.
      */
     public toString(): string {
-        let str: string = '';
+        let str = '';
         for (const row of this.data) {
             str += row.join(' ') + '\n';
         }
