@@ -1,6 +1,12 @@
 import { SMath } from 'smath';
 
+/**
+ * A sudoku board
+ */
 export class Board {
+    /**
+     * A perfectly solved board
+     */
     private static readonly seed: number[][] = [
         [1, 2, 3, 4, 5, 6, 7, 8, 9],
         [4, 5, 6, 7, 8, 9, 1, 2, 3],
@@ -13,8 +19,14 @@ export class Board {
         [9, 1, 2, 3, 4, 5, 6, 7, 8],
     ];
 
+    /**
+     * Create a new sudoku board, optionally passing in initialization data.
+     */
     constructor(private readonly data: number[][] = Board.seed) { }
 
+    /**
+     * Get a single 3x3 box on this board.
+     */
     public getBox(row: number, col: number): [number, number, number][] {
         const box: [number, number, number][] = [];
         const boxRow: number = (SMath.clamp(row, 1, 3) - 1) * 3;
@@ -25,16 +37,25 @@ export class Board {
         return box;
     }
 
+    /**
+     * Get a single row.
+     */
     public getRow(row: number): number[] {
         row = SMath.clamp(row, 1, 9) - 1;
         return this.data[row];
     }
 
+    /**
+     * Get a single column.
+     */
     public getCol(col: number): number[] {
         col = SMath.clamp(col, 1, 9) - 1;
         return this.data.map(row => row[col]);
     }
 
+    /**
+     * Validate a row, column, or box on this board.
+     */
     public validatePart(part: number[]): boolean {
         if (part.length !== 9) {
             return false;
