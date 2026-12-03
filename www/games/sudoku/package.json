@@ -1,0 +1,9 @@
+{
+  "name": "sudoku",
+  "scripts": {
+    "start": "../../../cmd/start"
+  },
+  "dependencies": {
+    "smath": "4.0.3"
+  }
+}

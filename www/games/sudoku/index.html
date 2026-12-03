@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Sudoku Builder</title>
+    <meta charset="UTF-8">
+    <meta name="author" content="Nicolas Ventura">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="index.css" />
+    <script type="text/javascript" src="src/index.ts" defer></script>
+</head>
+
+<body>
+    <h1>Sudoku Builder</h1>
+    <main>
+        <section id="controls" aria-label="Board swap controls">
+            <h2>Swaps</h2>
+            <div class="swap-groups">
+                <div id="swap-row" class="swap-group">
+                    <h3>Swap rows within a box</h3>
+                    <p class="selection-hint">First select a box row, then select two rows within it.</p>
+                    <div class="selection-stages">
+                        <div class="selection-stage">
+                            <p>Box row</p>
+                            <div class="box-row-picker" role="group" aria-label="Select a box row">
+                                <button class="box-row-button within-box-parent" type="button" data-swap-position="1" aria-label="Select box row 1" aria-pressed="false"></button>
+                                <button class="box-row-button within-box-parent" type="button" data-swap-position="2" aria-label="Select box row 2" aria-pressed="false"></button>
+                                <button class="box-row-button within-box-parent" type="button" data-swap-position="3" aria-label="Select box row 3" aria-pressed="false"></button>
+                            </div>
+                        </div>
+                        <div class="selection-stage">
+                            <p>Rows within the selected box</p>
+                            <div class="box-row-picker" role="group" aria-label="Select rows to swap">
+                                <button class="box-row-button within-box-choice" type="button" data-swap-position="1" aria-label="Select row 1" aria-pressed="false" disabled></button>
+                                <button class="box-row-button within-box-choice" type="button" data-swap-position="2" aria-label="Select row 2" aria-pressed="false" disabled></button>
+                                <button class="box-row-button within-box-choice" type="button" data-swap-position="3" aria-label="Select row 3" aria-pressed="false" disabled></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="swap-box-row" class="swap-group">
+                    <h3>Swap rows of boxes</h3>
+                    <p class="selection-hint">Choose one row, then choose another to swap them.</p>
+                    <div class="box-row-picker" role="group" aria-label="Select box rows to swap">
+                        <button class="box-row-button" type="button" data-swap-position="1" aria-label="Select box row 1" aria-pressed="false"></button>
+                        <button class="box-row-button" type="button" data-swap-position="2" aria-label="Select box row 2" aria-pressed="false"></button>
+                        <button class="box-row-button" type="button" data-swap-position="3" aria-label="Select box row 3" aria-pressed="false"></button>
+                    </div>
+                </div>
+
+                <div id="swap-col" class="swap-group">
+                    <h3>Swap columns within a box</h3>
+                    <p class="selection-hint">First select a box column, then select two columns within it.</p>
+                    <div class="selection-stages">
+                        <div class="selection-stage">
+                            <p>Box column</p>
+                            <div class="box-col-picker" role="group" aria-label="Select a box column">
+                                <button class="box-col-button within-box-parent" type="button" data-swap-position="1" aria-label="Select box column 1" aria-pressed="false"></button>
+                                <button class="box-col-button within-box-parent" type="button" data-swap-position="2" aria-label="Select box column 2" aria-pressed="false"></button>
+                                <button class="box-col-button within-box-parent" type="button" data-swap-position="3" aria-label="Select box column 3" aria-pressed="false"></button>
+                            </div>
+                        </div>
+                        <div class="selection-stage">
+                            <p>Columns within the selected box</p>
+                            <div class="box-col-picker" role="group" aria-label="Select columns to swap">
+                                <button class="box-col-button within-box-choice" type="button" data-swap-position="1" aria-label="Select column 1" aria-pressed="false" disabled></button>
+                                <button class="box-col-button within-box-choice" type="button" data-swap-position="2" aria-label="Select column 2" aria-pressed="false" disabled></button>
+                                <button class="box-col-button within-box-choice" type="button" data-swap-position="3" aria-label="Select column 3" aria-pressed="false" disabled></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="swap-box-col" class="swap-group">
+                    <h3>Swap columns of boxes</h3>
+                    <p class="selection-hint">Choose one column, then choose another to swap them.</p>
+                    <div class="box-col-picker" role="group" aria-label="Select box columns to swap">
+                        <button class="box-col-button" type="button" data-swap-position="1" aria-label="Select box column 1" aria-pressed="false"></button>
+                        <button class="box-col-button" type="button" data-swap-position="2" aria-label="Select box column 2" aria-pressed="false"></button>
+                        <button class="box-col-button" type="button" data-swap-position="3" aria-label="Select box column 3" aria-pressed="false"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="results">
+            <div>
+                <h2>Board</h2>
+                <div class="swap-group">
+                    <pre id="output" aria-live="polite"></pre>
+                </div>
+            </div>
+            <div class="log-section">
+                <div class="log-heading">
+                    <h2>Swap log</h2>
+                    <div class="log-actions">
+                        <button id="undo" type="button" disabled>Undo</button>
+                        <button id="reset" type="button">Reset</button>
+                    </div>
+                </div>
+                <div class="log-panel">
+                    <ol id="log" aria-live="polite"></ol>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
