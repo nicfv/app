@@ -5,27 +5,28 @@ import { SMath } from 'smath';
  */
 export class Board {
     /**
-     * A perfectly solved board
+     * The data contained in the 9x9 board
      */
-    private static readonly seed: number[][] = [
-        [1, 2, 3, 4, 5, 6, 7, 8, 9],
-        [4, 5, 6, 7, 8, 9, 1, 2, 3],
-        [7, 8, 9, 1, 2, 3, 4, 5, 6],
-        [2, 3, 4, 5, 6, 7, 8, 9, 1],
-        [5, 6, 7, 8, 9, 1, 2, 3, 4],
-        [8, 9, 1, 2, 3, 4, 5, 6, 7],
-        [3, 4, 5, 6, 7, 8, 9, 1, 2],
-        [6, 7, 8, 9, 1, 2, 3, 4, 5],
-        [9, 1, 2, 3, 4, 5, 6, 7, 8],
-    ];
+    private readonly data: number[][];
 
     /**
      * Create a new sudoku board, optionally passing in initialization data.
      */
-    constructor(private readonly data: number[][] = Board.seed) {
-        if (data.length !== 9 || data[0].length !== 9) {
+    constructor(init?: number[][]) {
+        if (init && (init.length !== 9 || init[0].length !== 9)) {
             throw new Error('Incorrect size for input. Must be a 9x9 grid.');
         }
+        this.data = init ?? [
+            [1, 2, 3, 4, 5, 6, 7, 8, 9],
+            [4, 5, 6, 7, 8, 9, 1, 2, 3],
+            [7, 8, 9, 1, 2, 3, 4, 5, 6],
+            [2, 3, 4, 5, 6, 7, 8, 9, 1],
+            [5, 6, 7, 8, 9, 1, 2, 3, 4],
+            [8, 9, 1, 2, 3, 4, 5, 6, 7],
+            [3, 4, 5, 6, 7, 8, 9, 1, 2],
+            [6, 7, 8, 9, 1, 2, 3, 4, 5],
+            [9, 1, 2, 3, 4, 5, 6, 7, 8],
+        ];
     }
 
     /**
