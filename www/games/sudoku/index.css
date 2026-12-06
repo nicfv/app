@@ -1,6 +1,7 @@
 * {
     border-collapse: collapse;
     box-sizing: border-box;
+    outline: none;
 }
 
 body {
@@ -8,6 +9,10 @@ body {
     padding: 0;
     background: wheat;
     font-family: sans-serif;
+}
+
+h1 {
+    text-align: center;
 }
 
 div#row {
@@ -23,9 +28,29 @@ div#row>div {
     align-items: center;
 }
 
+div#board {
+    background: white;
+    border: 1px solid black;
+    padding: 1rem;
+    border-radius: 0.25rem;
+}
+
+pre {
+    margin: 0;
+}
+
 textarea {
     min-width: 100%;
     max-width: 100%;
     flex: 1;
     resize: none;
+    background: black;
+    color: white;
+    padding: 1rem;
+    border: 1px solid black;
+    border-radius: 0.25rem;
+}
+
+textarea:focus {
+    background: #222;
 }
