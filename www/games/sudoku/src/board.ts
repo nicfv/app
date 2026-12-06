@@ -172,7 +172,7 @@ export class Board {
     }
 
     /**
-     * Swap two digits in the entire board.
+     * Swap two digits across the entire board.
      */
     public swapNum(numA: number, numB: number): void {
         numA = SMath.clamp(numA, 1, 9);
