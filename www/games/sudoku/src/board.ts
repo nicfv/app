@@ -172,6 +172,24 @@ export class Board {
     }
 
     /**
+     * Swap two digits across the entire board.
+     */
+    public swapNum(numA: number, numB: number): void {
+        numA = SMath.clamp(numA, 1, 9);
+        numB = SMath.clamp(numB, 1, 9);
+        for (const row in this.data) {
+            for (const col in this.data[row]) {
+                const num: number = this.data[row][col];
+                if (num === numA) {
+                    this.data[row][col] = numB;
+                } else if (num === numB) {
+                    this.data[row][col] = numA;
+                }
+            }
+        }
+    }
+
+    /**
      * Convert this board to a string representation.
      */
     public toString(): string {
