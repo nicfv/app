@@ -1,10 +1,6 @@
 {
   "compilerOptions": {
     "strict": true,
-    "lib": [
-      "DOM",
-      "ESNext",
-    ],
     "module": "esnext",
   },
 }
