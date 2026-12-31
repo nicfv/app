@@ -195,4 +195,23 @@ export class Board {
     public toString(): string {
         return this.data.map(row => row.join(' ')).join('\n');
     }
+
+    /**
+     * Convert this board to a HTML table element.
+     */
+    public toTable(): HTMLTableElement {
+        const table: HTMLTableElement = document.createElement('table');
+        const tbody: HTMLTableSectionElement = document.createElement('tbody');
+        table.append(tbody);
+        for (const row of this.data) {
+            const tr: HTMLTableRowElement = document.createElement('tr');
+            tbody.append(tr);
+            tr.append(...row.map(cell => {
+                const td: HTMLTableCellElement = document.createElement('td');
+                td.textContent = cell.toString();
+                return td;
+            }));
+        }
+        return table;
+    }
 }
