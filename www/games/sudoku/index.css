@@ -29,15 +29,26 @@ div#row>div {
     padding: 0.5rem;
 }
 
-div#board {
+table td {
     background: white;
     border: 1px solid black;
-    padding: 1rem;
-    border-radius: 0.25rem;
+    padding: 0.25rem 0.50rem;
 }
 
-pre {
-    margin: 0;
+table tr:nth-child(3n-2) {
+    border-top: 3px solid black;
+}
+
+table tr:nth-child(3n) {
+    border-bottom: 3px solid black;
+}
+
+table td:nth-child(3n-2) {
+    border-left-width: 3px;
+}
+
+table td:nth-child(3n) {
+    border-right-width: 3px;
 }
 
 textarea {
