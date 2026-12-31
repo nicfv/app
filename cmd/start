@@ -15,7 +15,7 @@ name="../../../site/$(basename "${PWD}")"
 mkdir -p "${name}"
 
 # Lint and build project
-bun x tsc --noEmit && bun x eslint src && bun build "${args[@]}" --compile --target=browser ./index.html --outfile="${name}/index.html"
+bun x tsc --noEmit && bun lint src && bun build "${args[@]}" --compile --target=browser ./index.html --outfile="${name}/index.html"
 
 # Package for releasing
 if [[ "${2}" == 'zip' ]] ; then
