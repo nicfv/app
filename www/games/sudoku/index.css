@@ -54,3 +54,8 @@ textarea {
 textarea:focus {
     background: #222;
 }
+
+button {
+    cursor: pointer;
+    margin-right: 0.25rem;
+}
