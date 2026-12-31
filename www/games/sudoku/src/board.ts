@@ -193,10 +193,6 @@ export class Board {
      * Convert this board to a string representation.
      */
     public toString(): string {
-        let str = '';
-        for (const row of this.data) {
-            str += row.join(' ') + '\n';
-        }
-        return str;
+        return this.data.map(row => row.join(' ')).join('\n');
     }
 }
