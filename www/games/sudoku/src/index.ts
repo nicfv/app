@@ -3,11 +3,6 @@ import { Board } from './board';
 const code: HTMLTextAreaElement = document.getElementById('code') as HTMLTextAreaElement;
 const out: HTMLPreElement = document.getElementById('output') as HTMLPreElement;
 const valid: HTMLParagraphElement = document.getElementById('valid') as HTMLParagraphElement;
-const swapRow: HTMLButtonElement = document.getElementById('swapRow') as HTMLButtonElement;
-const swapBoxRow: HTMLButtonElement = document.getElementById('swapBoxRow') as HTMLButtonElement;
-const swapCol: HTMLButtonElement = document.getElementById('swapCol') as HTMLButtonElement;
-const swapBoxCol: HTMLButtonElement = document.getElementById('swapBoxCol') as HTMLButtonElement;
-const swapNum: HTMLButtonElement = document.getElementById('swapNum') as HTMLButtonElement;
 
 code.value = `board.swapRow(1, 1, 2);
 board.swapBoxRow(2, 3);
@@ -22,7 +17,7 @@ function refresh(): void {
 }
 
 function addLine(line: string): void {
-    if (code.value.endsWith('\n')) {
+    if (code.value.length === 0 || code.value.endsWith('\n')) {
         code.value += line;
     } else {
         code.value += `\n${line}`;
@@ -33,8 +28,12 @@ function addLine(line: string): void {
 code.addEventListener('blur', () => refresh());
 refresh();
 
-swapRow.addEventListener('click', () => addLine('board.swapRow(1, 1, 1);'));
-swapBoxRow.addEventListener('click', () => addLine('board.swapBoxRow(1, 1);'));
-swapCol.addEventListener('click', () => addLine('board.swapCol(1, 1, 1);'));
-swapBoxCol.addEventListener('click', () => addLine('board.swapBoxCol(1, 1);'));
-swapNum.addEventListener('click', () => addLine('board.swapNum(1, 1);'));
+function addButtonClick(id: string, listener: () => void): void {
+    (document.getElementById(id) as HTMLButtonElement).addEventListener('click', () => listener());
+}
+
+addButtonClick('swapRow', () => addLine('board.swapRow(1, 1, 1);'));
+addButtonClick('swapBoxRow', () => addLine('board.swapBoxRow(1, 1);'));
+addButtonClick('swapCol', () => addLine('board.swapCol(1, 1, 1);'));
+addButtonClick('swapBoxCol', () => addLine('board.swapBoxCol(1, 1);'));
+addButtonClick('swapNum', () => addLine('board.swapNum(1, 1);'));
