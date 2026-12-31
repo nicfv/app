@@ -16,6 +16,9 @@ function refresh(): void {
     valid.textContent = `Valid: ${board.validate()}`;
 }
 
+code.addEventListener('blur', () => refresh());
+refresh();
+
 function addLine(line: string): void {
     if (code.value.length === 0 || code.value.endsWith('\n')) {
         code.value += line;
@@ -24,9 +27,6 @@ function addLine(line: string): void {
     }
     refresh();
 }
-
-code.addEventListener('blur', () => refresh());
-refresh();
 
 function addButtonClick(id: string, listener: () => void): void {
     (document.getElementById(id) as HTMLButtonElement).addEventListener('click', () => listener());
