@@ -1,7 +1,7 @@
 import { Board } from './board';
 
 const code: HTMLTextAreaElement = document.getElementById('code') as HTMLTextAreaElement;
-const out: HTMLPreElement = document.getElementById('output') as HTMLPreElement;
+const out: HTMLPreElement = document.getElementById('board') as HTMLPreElement;
 const valid: HTMLParagraphElement = document.getElementById('valid') as HTMLParagraphElement;
 
 code.value = `board.swapRow(1, 1, 2);
@@ -12,7 +12,10 @@ board.swapBoxCol(1, 2);`;
 function refresh(): void {
     const board: Board = new Board();
     Function('board', code.value)(board);
-    out.textContent = board.toString();
+    while (out.firstChild) {
+        out.removeChild(out.firstChild);
+    }
+    out.append(board.toTable());
     valid.textContent = `Valid: ${board.validate()}`;
 }
 
