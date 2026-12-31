@@ -29,6 +29,28 @@ div#row>div {
     padding: 0.5rem;
 }
 
+textarea {
+    min-width: 100%;
+    max-width: 100%;
+    flex: 1;
+    resize: none;
+    background: black;
+    color: white;
+    padding: 1rem;
+    border: 1px solid black;
+    border-radius: 0.25rem;
+}
+
+textarea:focus {
+    background: #222;
+}
+
+button {
+    cursor: pointer;
+    margin-right: 0.25rem;
+}
+
+/* Sudoku board styling */
 table td {
     background: white;
     border: 1px solid black;
@@ -49,25 +71,4 @@ table td:nth-child(3n-2) {
 
 table td:nth-child(3n) {
     border-right-width: 3px;
-}
-
-textarea {
-    min-width: 100%;
-    max-width: 100%;
-    flex: 1;
-    resize: none;
-    background: black;
-    color: white;
-    padding: 1rem;
-    border: 1px solid black;
-    border-radius: 0.25rem;
-}
-
-textarea:focus {
-    background: #222;
-}
-
-button {
-    cursor: pointer;
-    margin-right: 0.25rem;
 }
