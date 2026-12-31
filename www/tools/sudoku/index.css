@@ -1,0 +1,88 @@
+* {
+    border-collapse: collapse;
+    box-sizing: border-box;
+    outline: none;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: wheat;
+    font-family: sans-serif;
+}
+
+h1 {
+    text-align: center;
+}
+
+div#row {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: stretch;
+}
+
+div#row>div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+}
+
+textarea {
+    min-width: 100%;
+    max-width: 100%;
+    flex: 1;
+    resize: none;
+    background: black;
+    color: lime;
+    padding: 1rem;
+    border: 1px solid black;
+    border-radius: 0.25rem 0.25rem 0 0;
+}
+
+textarea:focus {
+    background: #222;
+}
+
+code {
+    background: black;
+    color: lime;
+    padding: 0.25rem;
+    margin: 0 0.25rem;
+    display: inline-block;
+    border-radius: 0.25rem;
+}
+
+code#error {
+    color: red;
+    width: 100%;
+    border-radius: 0 0 0.25rem 0.25rem;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Sudoku board styling */
+table td {
+    background: white;
+    border: 1px solid black;
+    padding: 0.25rem 0.50rem;
+}
+
+table tr:nth-child(3n-2) {
+    border-top: 3px solid black;
+}
+
+table tr:nth-child(3n) {
+    border-bottom: 3px solid black;
+}
+
+table td:nth-child(3n-2) {
+    border-left-width: 3px;
+}
+
+table td:nth-child(3n) {
+    border-right-width: 3px;
+}

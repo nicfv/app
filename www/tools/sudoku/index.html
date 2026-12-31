@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Sudoku Builder</title>
+    <meta charset="UTF-8">
+    <meta name="author" content="Nicolas Ventura">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="index.css" />
+    <script type="text/javascript" src="src/index.ts" defer></script>
+</head>
+
+<body>
+    <h1>Sudoku Builder</h1>
+    <div id="row">
+        <div>
+            <h2>Functions</h2>
+            <ul>
+                <li><button id="swapRow">+</button><code>board.swapRow(boxRow, rowA, rowB)</code>Swap two rows [1-3] within a box [1-3].</li>
+                <li><button id="swapBoxRow">+</button><code>board.swapBoxRow(boxRowA, boxRowB)</code>Swap two rows of boxes [1-3].</li>
+                <li><button id="swapCol">+</button><code>board.swapCol(boxCol, colA, colB)</code>Swap two columns [1-3] within a box [1-3].</li>
+                <li><button id="swapBoxCol">+</button><code>board.swapBoxCol(boxColA, boxColB)</code>Swap two columns of boxes [1-3].</li>
+                <li><button id="swapNum">+</button><code>board.swapNum(numA, numB)</code>Swap two digits [1-9] across the entire board.</li>
+                <li><button id="clear">x</button> Clear the code window.</li>
+            </ul>
+        </div>
+        <div>
+            <h2>Code</h2>
+            <textarea id="code" spellcheck="false"></textarea>
+            <code id="error"></code>
+        </div>
+        <div>
+            <h2>Output</h2>
+            <div id="board"></div>
+            <p id="valid"></p>
+        </div>
+    </div>
+</body>
+
+</html>
