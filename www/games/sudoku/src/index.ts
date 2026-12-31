@@ -1,6 +1,7 @@
 import { Board } from './board';
 
 const code: HTMLTextAreaElement = document.getElementById('code') as HTMLTextAreaElement;
+const error: HTMLElement = document.getElementById('error') as HTMLElement;
 const out: HTMLPreElement = document.getElementById('board') as HTMLPreElement;
 const valid: HTMLParagraphElement = document.getElementById('valid') as HTMLParagraphElement;
 
@@ -11,7 +12,12 @@ board.swapBoxCol(1, 2);`;
 
 function refresh(): void {
     const board: Board = new Board();
-    Function('board', code.value)(board);
+    try {
+        Function('board', code.value)(board);
+        error.textContent = null;
+    } catch (ex: unknown) {
+        error.textContent = ex as string;
+    }
     while (out.firstChild) {
         out.removeChild(out.firstChild);
     }
@@ -40,3 +46,4 @@ addButtonClick('swapBoxRow', () => addLine('board.swapBoxRow(1, 1);'));
 addButtonClick('swapCol', () => addLine('board.swapCol(1, 1, 1);'));
 addButtonClick('swapBoxCol', () => addLine('board.swapBoxCol(1, 1);'));
 addButtonClick('swapNum', () => addLine('board.swapNum(1, 1);'));
+addButtonClick('clear', () => { code.value = ''; refresh(); });
